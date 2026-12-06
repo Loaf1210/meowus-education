@@ -16,18 +16,28 @@
         rel="stylesheet">
 
     <link rel="icon" type="image/png" href="./meowus-education/assets/favicon.png">
+
+    <script>
+        (function () {
+            var theme = 'dark';
+            try {
+                if (localStorage.getItem('study_cat_app_theme') === 'light') theme = 'light';
+            } catch (e) { }
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })(); // Btw this saves theme, also it prevents flash of light theme or whatever
+    </script>
+
     <link rel="stylesheet" href="./meowus-education/styles/style.css" />
 </head>
 
-<body>
+<body class="main-app">
     <!-- ============================================================
          HEADER / NAVIGATION BAR
          - 'sticky-top' keeps the navbar at the top when scrolling.
          - 'data-view="..."' attributes are used by our JavaScript to 
            know which "page" to show when a button is clicked.
          ============================================================ -->
-    <header
-        class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary-subtle sticky-top bg-dark-surface">
+    <header class="navbar navbar-expand-lg border-bottom border-secondary-subtle sticky-top bg-dark-surface">
         <div class="container-fluid px-3 px-lg-4">
 
             <!-- App Logo Area -->
@@ -83,6 +93,12 @@
 
                 <!-- Shown only after index.html creates a session -->
                 <div id="authProfileDisplay" class="d-flex align-items-center gap-2">
+                    <!-- Dark mode quick toggle -->
+                    <button class="btn btn-sm btn-outline-secondary" id="themeToggleBtn" type="button"
+                        title="Switch to light mode" aria-label="Switch to light mode">
+                        <i class="bi bi-sun-fill"></i>
+                    </button>
+
                     <span class="badge bg-secondary-subtle text-light border border-secondary px-2 py-1"
                         id="currentUserDisplay">User</span>
                     <button class="btn btn-sm btn-outline-danger" id="logoutBtn" type="button" title="Log out">
@@ -423,6 +439,13 @@
                         <option value="./meowus-education/assets/study-music.mp3" selected>Main Study Theme
                             (study-music.mp3)</option>
                     </select>
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" id="settingDarkModeToggle" checked>
+                    <label class="form-check-label" for="settingDarkModeToggle">
+                        <i class="bi bi-moon-stars-fill me-1"></i> Dark Mode
+                    </label>
                 </div>
 
                 <!-- Toggles. JS checks if they are '.checked' when Save is clicked -->

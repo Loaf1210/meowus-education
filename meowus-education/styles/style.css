@@ -382,3 +382,96 @@ body {
     max-width: 700px;
 }
 
+/* ============================================================
+   DARK / LIGHT THEME SWITCH (main app only)
+   Dark is the default (uses the :root variables above).
+   When <html data-bs-theme="light">, these overrides apply.
+   ============================================================ */
+
+/* Smooth fade between themes */
+body.main-app,
+body.main-app header,
+
+body.main-app .timer-bar {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body.main-app .nav-icon {
+    transition: filter 0.3s ease;
+}
+
+/* ---- Light theme variables ---- */
+html[data-bs-theme="light"] {
+    --bg-body: #f3f4f6;
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --border-color: #d0d7de;
+    --text-main: #17202a;
+    --text-muted: #5b6573;
+}
+
+html[data-bs-theme="light"] body.main-app {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+/* ---- Override hard-coded Bootstrap dark utility classes ---- */
+html[data-bs-theme="light"] body.main-app .bg-dark {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+}
+
+html[data-bs-theme="light"] body.main-app .text-light {
+    color: var(--text-main) !important;
+}
+
+html[data-bs-theme="light"] body.main-app .border-secondary {
+    border-color: var(--border-color) !important;
+}
+
+/* ---- Timer bar & music pill ---- */
+html[data-bs-theme="light"] body.main-app .timer-bar {
+    background-color: #eaf7fb !important;
+    box-shadow: 0 4px 16px rgba(13, 202, 240, 0.15);
+}
+
+html[data-bs-theme="light"] body.main-app .music-player-pill {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* The light-blue glow is hard to read on white, so use a darker blue */
+html[data-bs-theme="light"] body.main-app #timerDisplay.timer-active {
+    color: #0284c7 !important;
+    text-shadow: 0 0 8px rgba(2, 132, 199, 0.3);
+}
+
+/* ---- Forms ---- */
+html[data-bs-theme="light"] body.main-app .form-control,
+html[data-bs-theme="light"] body.main-app .form-select {
+    background-color: #ffffff !important;
+    color: var(--text-main);
+    border-color: #c8d0da !important;
+}
+
+html[data-bs-theme="light"] body.main-app .form-control::placeholder {
+    color: #8a94a3;
+}
+
+/* ---- Modal close (X) buttons are forced white; make them dark again ---- */
+html[data-bs-theme="light"] body.main-app .btn-close-white {
+    filter: none;
+}
+
+/* ---- Softer shadows on light backgrounds ---- */
+html[data-bs-theme="light"] body.main-app .chest-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+html[data-bs-theme="light"] body.main-app .card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Logo is designed for dark backgrounds, so recolor it */
+html[data-bs-theme="light"] body.main-app .nav-icon {
+    filter: invert(1);
+}

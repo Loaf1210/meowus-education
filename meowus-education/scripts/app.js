@@ -39,6 +39,51 @@ const DEFAULT_STATE = {
     collection: [] // Array of Objects: { id: string, url: string, rarity: string, date: string, customName: string }
 };
 
+// --- THEME (Dark / Light mode) ---
+// Stored separately from appState so the <head> script can read it
+// before the page renders (no flash of the wrong theme).
+const THEME_STORAGE_KEY = STORAGE_PREFIX + 'theme';
+
+/** Returns 'dark' (default) or 'light' */
+function getSavedTheme() {
+    try {
+        return localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    } catch (e) {
+        return 'dark';
+    }
+}
+
+/** Applies the theme to <html> and syncs the navbar button + settings switch */
+function applyTheme(theme) {
+    const isDark = theme !== 'light';
+    document.documentElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
+
+    // Navbar button: show the icon of the mode you'd switch TO
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+        btn.innerHTML = isDark
+            ? '<i class="bi bi-sun-fill"></i>'
+            : '<i class="bi bi-moon-stars-fill"></i>';
+        const label = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+    }
+
+    // Settings page switch
+    const settingSwitch = document.getElementById('settingDarkModeToggle');
+    if (settingSwitch) settingSwitch.checked = isDark;
+}
+
+/** Saves and applies a theme */
+function setTheme(theme) {
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (e) {
+        console.warn('Could not save theme preference:', e);
+    }
+    applyTheme(theme);
+}
+
 // Global variables to track the active application memory
 let appState = {};
 let activeTimer = null; // Holds the setInterval ID so we can pause/stop it
@@ -322,6 +367,25 @@ function checkDailyStreakRollover() {
 
 /** Attaches JS click/change events to HTML elements. */
 function setupEventListeners() {
+    // 0. Dark / Light mode
+    applyTheme(getSavedTheme()); // Sync button icon + switch with the saved theme
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-bs-theme') !== 'light';
+            setTheme(isDark ? 'light' : 'dark');
+        });
+    }
+
+    const darkModeSwitch = document.getElementById('settingDarkModeToggle');
+    if (darkModeSwitch) {
+        // Applies instantly; no need to click "Save Settings"
+        darkModeSwitch.addEventListener('change', () => {
+            setTheme(darkModeSwitch.checked ? 'dark' : 'light');
+        });
+    }
+    
     // 1. Navigation Menu Routing
     // Selects all elements inside <header> that have a 'data-view' attribute.
     document.querySelectorAll('header [data-view]').forEach(btn => {

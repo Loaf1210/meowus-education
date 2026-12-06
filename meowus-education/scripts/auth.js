@@ -10,8 +10,8 @@
    Old accounts saved by the previous register.js (plain-text
    "password" field) are upgraded to a hash on their next login.
    ============================================================ */
-(() => {
-    "use strict";
+(() => { // declares function and run it
+    "use strict"; // makes it so silent mistakes becomes clear
 
     const USERS_KEY = "users";
     const SESSION_KEY = "currentUser";
